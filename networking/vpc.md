@@ -10,7 +10,7 @@ The VPC is configured with public and private subnets across two Availability Zo
 
 ## **VPC Network Architecture Diagram**
 
-![Enterprise AWS VPC Network Architecture](vpc-network-architecture.png)
+![Enterprise AWS Multi-Tier Network Architecture](Enterprise%20AWS%20Multi-Tier%20Network%20Architecture.png)
 
 
 ## **2. VPC Configuration**
