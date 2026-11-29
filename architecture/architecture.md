@@ -10,6 +10,9 @@ The architecture is designed to host a web application with controlled network a
 
 ## **2. Architecture Diagram**
 
+![AWS Multi-Tier Architecture Diagram](AWS%20Multi-Tier%20Architecture%20Diagram.png)
+
+
 The architecture consists of the following major AWS components:
 
 - Custom VPC
