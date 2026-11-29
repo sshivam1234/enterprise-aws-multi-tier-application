@@ -8,6 +8,11 @@ This project uses a custom VPC named `Enterprise-VPC` to host the Enterprise AWS
 
 The VPC is configured with public and private subnets across two Availability Zones to support network isolation, controlled internet connectivity, application hosting, and database communication.
 
+## **VPC Network Architecture Diagram**
+
+![Enterprise AWS VPC Network Architecture](vpc-network-architecture.png)
+
+
 ## **2. VPC Configuration**
 
 The following configuration is used for the custom VPC:
