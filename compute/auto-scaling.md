@@ -49,7 +49,7 @@ Maximum capacity defines the highest number of EC2 instances that the Auto Scali
 ### **Capacity Summary**
 
 | **Capacity Type** | **Value** |
-|---|---|
+|---|---:|
 | Minimum | 1 |
 | Desired | 1 |
 | Maximum | 2 |
@@ -145,7 +145,7 @@ The Auto Scaling Group subnet configuration should be reviewed separately before
 
 ## **9. Scaling Policies**
 
-Auto Scaling supports different scaling policies, such as:
+Amazon EC2 Auto Scaling supports different scaling policies, such as:
 
 - Target Tracking Scaling
 - Step Scaling
