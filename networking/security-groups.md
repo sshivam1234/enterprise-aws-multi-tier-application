@@ -10,7 +10,7 @@ In this project, five Security Groups are configured inside the Enterprise-VPC t
 
 ## **2. VPC Details**
 
-| Configuration | Value |
+| **Configuration** | **Value** |
 |---|---|
 | VPC Name | Enterprise-VPC |
 | VPC ID | `vpc-0ef30dbf93e6931e4` |
@@ -20,7 +20,7 @@ In this project, five Security Groups are configured inside the Enterprise-VPC t
 
 The following five project-related Security Groups are documented.
 
-| Security Group | Security Group ID | Purpose |
+| **Security Group** | **Security Group ID** | **Purpose** |
 |---|---|---|
 | ALB-SG | `sg-05d144e4673e895d4` | Application Load Balancer traffic |
 | Private-App-SG | `sg-0cee2f88a8c62b6b1` | Private application server access |
@@ -34,7 +34,7 @@ ALB-SG controls incoming and outgoing traffic for the Application Load Balancer.
 
 ### **Configuration**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Name | ALB-SG |
 | Security Group ID | `sg-05d144e4673e895d4` |
@@ -42,13 +42,13 @@ ALB-SG controls incoming and outgoing traffic for the Application Load Balancer.
 
 ### **Inbound Rules**
 
-| Type | Protocol | Port | Source |
+| **Type** | **Protocol** | **Port** | **Source** |
 |---|---|---|---|
 | HTTP | TCP | 80 | `0.0.0.0/0` |
 
 ### **Outbound Rules**
 
-| Type | Protocol | Port | Destination |
+| **Type** | **Protocol** | **Port** | **Destination** |
 |---|---|---|---|
 | All traffic | All | All | `0.0.0.0/0` |
 
@@ -64,7 +64,7 @@ Private-App-SG controls access to application instances running in private subne
 
 ### **Configuration**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Name | Private-App-SG |
 | Security Group ID | `sg-0cee2f88a8c62b6b1` |
@@ -72,22 +72,25 @@ Private-App-SG controls access to application instances running in private subne
 
 ### **Inbound Rules**
 
-| Type | Protocol | Port | Source |
+| **Type** | **Protocol** | **Port** | **Source** |
 |---|---|---|---|
-| HTTP | TCP | 80 | Bastion-SG |
+| HTTP | TCP | 80 | ALB-SG |
 | SSH | TCP | 22 | Bastion-SG |
 
-**Source Security Group ID:** `sg-0f56bc7e91516459a3`
+**Source Security Group IDs:**
+
+- ALB-SG: `sg-05d144e4673e895d4`
+- Bastion-SG: `sg-0f56bc7e91516459a3`
 
 ### **Outbound Rules**
 
-| Type | Protocol | Port | Destination |
+| **Type** | **Protocol** | **Port** | **Destination** |
 |---|---|---|---|
 | All traffic | All | All | `0.0.0.0/0` |
 
 ### **Purpose**
 
-- Allows HTTP traffic from resources associated with Bastion-SG.
+- Allows HTTP traffic from resources associated with ALB-SG.
 - Allows SSH access from Bastion-SG.
 - Controls network access to private application instances.
 - Allows outbound traffic to configured destinations.
@@ -98,7 +101,7 @@ Bastion-SG controls access to the Bastion Host, which provides an administrative
 
 ### **Configuration**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Name | Bastion-SG |
 | Security Group ID | `sg-0f56bc7e91516459a3` |
@@ -106,24 +109,26 @@ Bastion-SG controls access to the Bastion Host, which provides an administrative
 
 ### **Inbound Rules**
 
-| Type | Protocol | Port | Source Type | Source |
+| **Type** | **Protocol** | **Port** | **Source Type** | **Source** |
 |---|---|---|---|---|
-| SSH | TCP | 22 | My IP | `58.84.61.28/32` |
-| Custom TCP | TCP | 8080 | My IP | `58.84.61.28/32` |
-| HTTP | TCP | 80 | My IP | `58.84.61.28/32` |
+| SSH | TCP | 22 | My IP | My IP (/32) |
+| Custom TCP | TCP | 8080 | My IP | My IP (/32) |
+| HTTP | TCP | 80 | My IP | My IP (/32) |
 
 ### **Outbound Rules**
 
-| Type | Protocol | Port | Destination |
+| **Type** | **Protocol** | **Port** | **Destination** |
 |---|---|---|---|
 | All traffic | All | All | `0.0.0.0/0` |
 
 ### **Purpose**
 
-- Allows SSH access from the configured public IP.
-- Allows TCP port 8080 access from the configured public IP.
-- Allows HTTP access from the configured public IP.
+- Allows SSH access from the configured administrator IP.
+- Allows TCP port 8080 access from the configured administrator IP.
+- Allows HTTP access from the configured administrator IP.
 - Provides an administrative entry point to private resources.
+
+**Security Note:** Review whether ports 8080 and 80 are required on the Bastion Host. Remove unused inbound rules.
 
 ## **7. RDS-MySQL-SG**
 
@@ -131,7 +136,7 @@ RDS-MySQL-SG controls network access to the Amazon RDS MySQL database.
 
 ### **Configuration**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Name | RDS-MySQL-SG |
 | Security Group ID | `sg-04bff0b3494e7d300` |
@@ -139,7 +144,7 @@ RDS-MySQL-SG controls network access to the Amazon RDS MySQL database.
 
 ### **Inbound Rules**
 
-| Type | Protocol | Port | Source |
+| **Type** | **Protocol** | **Port** | **Source** |
 |---|---|---|---|
 | MySQL/Aurora | TCP | 3306 | Private-App-SG |
 
@@ -147,7 +152,7 @@ RDS-MySQL-SG controls network access to the Amazon RDS MySQL database.
 
 ### **Outbound Rules**
 
-| Type | Protocol | Port | Destination |
+| **Type** | **Protocol** | **Port** | **Destination** |
 |---|---|---|---|
 | All traffic | All | All | `0.0.0.0/0` |
 
@@ -163,7 +168,7 @@ EFS-SG controls network access to the Amazon Elastic File System.
 
 ### **Configuration**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Name | EFS-SG |
 | Security Group ID | `sg-016d1668d4dc2e99f` |
@@ -171,7 +176,7 @@ EFS-SG controls network access to the Amazon Elastic File System.
 
 ### **Inbound Rules**
 
-| Type | Protocol | Port | Source |
+| **Type** | **Protocol** | **Port** | **Source** |
 |---|---|---|---|
 | NFS | TCP | 2049 | Private-App-SG |
 
@@ -179,7 +184,7 @@ EFS-SG controls network access to the Amazon Elastic File System.
 
 ### **Outbound Rules**
 
-| Type | Protocol | Port | Destination |
+| **Type** | **Protocol** | **Port** | **Destination** |
 |---|---|---|---|
 | All traffic | All | All | `0.0.0.0/0` |
 
@@ -195,13 +200,13 @@ The project uses Security Group references to control communication between infr
 
 ### **Communication Summary**
 
-| Source | Destination | Protocol / Port | Purpose |
+| **Source** | **Destination** | **Protocol / Port** | **Purpose** |
 |---|---|---|---|
-| Configured public IP | Bastion-SG | TCP 22 | SSH access |
-| Configured public IP | Bastion-SG | TCP 8080 | Custom application access |
-| Configured public IP | Bastion-SG | TCP 80 | HTTP access |
+| Configured administrator IP | Bastion-SG | TCP 22 | SSH access |
+| Configured administrator IP | Bastion-SG | TCP 8080 | Custom TCP access |
+| Configured administrator IP | Bastion-SG | TCP 80 | HTTP access |
 | Bastion-SG | Private-App-SG | TCP 22 | SSH access |
-| Bastion-SG | Private-App-SG | TCP 80 | HTTP access |
+| ALB-SG | Private-App-SG | TCP 80 | Application HTTP traffic |
 | Private-App-SG | RDS-MySQL-SG | TCP 3306 | MySQL database access |
 | Private-App-SG | EFS-SG | TCP 2049 | NFS shared storage access |
 | Internet users | ALB-SG | TCP 80 | HTTP access |
@@ -224,7 +229,7 @@ The project uses Security Group references to control communication between infr
 
 Possible causes:
 
-- Incorrect public IP address in the SSH inbound rule.
+- Incorrect administrator public IP in the SSH inbound rule.
 - SSH port 22 is blocked.
 - Incorrect key pair or SSH credentials.
 - Network routing issue.
@@ -233,7 +238,7 @@ Possible causes:
 
 Possible causes:
 
-- Bastion-SG is not configured as the source in Private-App-SG.
+- Bastion-SG is not configured as the source in the Private-App-SG SSH rule.
 - SSH port 22 is not allowed.
 - Incorrect private IP address.
 - Network connectivity issue.
