@@ -10,7 +10,7 @@ It forwards incoming HTTP requests to registered application EC2 instances and p
 
 ## **2. Target Group Configuration**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Target Group Name | Enterprise-App-TG |
 | Target Type | Instance |
@@ -37,7 +37,7 @@ This means the Load Balancer forwards requests to registered EC2 instances using
 
 ## **4. Protocol and Port Configuration**
 
-| Configuration | Value |
+| **Configuration** | **Value** |
 |---|---|
 | Protocol | HTTP |
 | Port | 80 |
@@ -51,7 +51,7 @@ The Target Group uses EC2 instances as its registered targets.
 
 During the final verification, the Target Group displayed:
 
-| Target Health | Count |
+| **Target Health** | **Count** |
 |---|---:|
 | Total Targets | 2 |
 | Healthy | 2 |
@@ -67,7 +67,7 @@ Health checks are used to determine whether registered targets are able to recei
 
 ### **Configured Health Check Settings**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Protocol | HTTP |
 | Health Check Path | `/` |
@@ -126,8 +126,8 @@ The Target Group requires network connectivity between the Application Load Bala
 
 ### **Required Security Group Rules**
 
-| Resource | Type | Port | Source |
-|---|---|---:|---|
+| **Resource** | **Type** | **Port** | **Source** |
+|---|---|---|---|
 | ALB-SG | HTTP | 80 | `0.0.0.0/0` |
 | Private-App-SG | HTTP | 80 | ALB-SG |
 
@@ -153,7 +153,7 @@ During project testing, the Target Group initially displayed unhealthy targets.
 
 ### **Initial Problem**
 
-| Property | Initial Status |
+| **Property** | **Initial Status** |
 |---|---:|
 | Total Targets | 3 |
 | Healthy | 0 |
@@ -206,4 +206,116 @@ Therefore, the ALB could not reach the application server.
 
 Updated the inbound rules of `Private-App-SG`.
 
-| Type | Port
+| **Type** | **Port** | **Source** |
+|---|---:|---|
+| SSH | 22 | Bastion-SG |
+| HTTP | 80 | ALB-SG |
+
+The SSH rule was retained for Bastion Host administration.
+
+### **Final Result**
+
+After updating the Security Group:
+
+| **Property** | **Before** | **After** |
+|---|---:|---:|
+| Healthy Targets | 0 | 2 |
+| Unhealthy Targets | 2 | 0 |
+| Total Registered Targets | 3 | 2 |
+
+Both registered targets became healthy.
+
+This troubleshooting exercise demonstrated the importance of correct Security Group configuration between an Application Load Balancer and private EC2 instances.
+
+## **11. Testing and Verification**
+
+The following commands were used during troubleshooting.
+
+### **Check Nginx Service**
+
+```bash
+sudo systemctl status nginx
+```
+
+### **Check Port 80**
+
+```bash
+sudo ss -tlnp | grep :80
+```
+
+### **Check Local HTTP Response**
+
+```bash
+curl -I http://localhost/
+```
+
+### **Verify Target Health**
+
+Open the AWS Console:
+
+1. Navigate to EC2.
+2. Select Target Groups.
+3. Open `Enterprise-App-TG`.
+4. Select the Targets tab.
+5. Check the health status of registered instances.
+
+The final verification showed two healthy targets and zero unhealthy targets.
+
+## **12. Troubleshooting Scenarios**
+
+### **Scenario 1: Targets Are Unhealthy**
+
+Possible causes:
+
+- Nginx or application service is stopped.
+- Port 80 is not listening.
+- ALB Security Group is not allowed in the application Security Group.
+- Health check path is incorrect.
+- Application does not return the expected success code.
+
+### **Scenario 2: Target Group Has No Registered Targets**
+
+Possible causes:
+
+- EC2 instances have not been registered.
+- Incorrect target type was selected.
+- Instances were deregistered.
+- Target registration is incomplete.
+
+### **Scenario 3: Target Group Has No Healthy Targets**
+
+Possible causes:
+
+- Application service is unavailable.
+- Health checks are failing.
+- Security Group rules are incorrect.
+- Network connectivity is blocked.
+- Application is not responding on the configured port.
+
+## **13. Security Best Practices**
+
+- Allow application traffic only from the ALB Security Group.
+- Keep application servers in private subnets.
+- Allow only required ports.
+- Monitor target health regularly.
+- Use HTTPS for production applications.
+- Review health check configuration regularly.
+- Avoid exposing private application instances directly to the internet.
+
+## **14. Limitations and Future Improvements**
+
+Possible improvements include:
+
+- Configuring HTTPS with AWS Certificate Manager.
+- Implementing application-specific health check paths.
+- Reviewing target distribution across Availability Zones.
+- Monitoring target response time and health.
+- Testing automatic target registration and deregistration through Auto Scaling.
+
+## **15. Conclusion**
+
+The `Enterprise-App-TG` Target Group connects the Application Load Balancer with private application EC2 instances.
+
+The project demonstrates target registration, HTTP protocol configuration, health checks, Security Group integration, and practical troubleshooting.
+
+After correcting the application Security Group rule, both registered targets became healthy, confirming successful connectivity between the Load Balancer and application instances.
