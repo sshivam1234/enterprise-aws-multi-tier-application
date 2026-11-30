@@ -10,7 +10,7 @@ In this project, a DB Subnet Group was created inside `Enterprise-VPC` for the A
 
 ## **2. DB Subnet Group Configuration**
 
-| Property | Configuration |
+| **Property** | **Configuration** |
 |---|---|
 | VPC Name | Enterprise-VPC |
 | VPC ID | `vpc-0ef30dbf93e6931e4` |
@@ -27,9 +27,9 @@ The main purposes are:
 
 - Defines the subnets available for RDS deployment.
 - Provides network placement options for database instances.
-- Supports deployment across Availability Zones.
+- Supports database deployment across Availability Zones.
 - Helps configure private database networking.
-- Supports Multi-AZ database deployment when configured.
+- Provides subnet options for Multi-AZ deployment when configured.
 
 ## **4. How DB Subnet Group Works**
 
@@ -50,10 +50,10 @@ The RDS Security Group controls which resources can connect to the database.
 
 The DB Subnet Group and Security Group perform different functions:
 
-| Component | Responsibility |
+| **Component** | **Responsibility** |
 |---|---|
 | DB Subnet Group | Defines available network subnets for RDS |
-| Security Group | Controls inbound and outbound network traffic |
+| Security Group | Controls network traffic to and from the database |
 | RDS Instance | Runs the managed MySQL database |
 
 ## **6. Availability Zone Considerations**
@@ -62,14 +62,18 @@ A DB Subnet Group can contain subnets from multiple Availability Zones.
 
 This provides AWS with subnet placement options for database deployment.
 
-For this project, the RDS instance was configured as Single-AZ in `ap-south-1a`.
+For this project:
 
-Although the DB Subnet Group contains four subnets, Multi-AZ deployment is not enabled in the current configuration.
+- The DB Subnet Group contains four subnets.
+- The RDS instance is configured as Single-AZ in `ap-south-1a`.
+- Multi-AZ deployment is not enabled.
+
+**Note:** Creating a DB Subnet Group with subnets in multiple Availability Zones does not automatically enable Multi-AZ deployment.
 
 ## **7. Security Considerations**
 
 - Keep the database private when public access is not required.
-- Use appropriate private subnet configurations.
+- Use appropriate subnet configurations.
 - Restrict database access through Security Groups.
 - Allow MySQL port 3306 only from authorized application resources.
 - Avoid exposing database instances directly to the internet.
@@ -78,18 +82,42 @@ Although the DB Subnet Group contains four subnets, Multi-AZ deployment is not e
 
 ### **Problem 1: No DB Subnet Group Available**
 
-Possible causes:
+**Possible Causes:**
 
 - DB Subnet Group has not been created.
 - Wrong VPC was selected.
 - Subnet configuration is incomplete.
 
-**Solution:** Verify the VPC and create a DB Subnet Group with suitable subnets.
+**Solution:**
+
+Verify the VPC and create a DB Subnet Group with suitable subnets.
 
 ### **Problem 2: Subnet Group Validation Error**
 
-Possible causes:
+**Possible Causes:**
 
 - Selected subnets do not meet RDS requirements.
 - Subnets are associated with the wrong VPC.
-- Required Availability Zone
+- Required Availability Zone coverage is missing.
+
+**Solution:**
+
+Verify that all selected subnets belong to the correct VPC and that the DB Subnet Group meets RDS subnet requirements.
+
+### **Problem 3: RDS Instance Cannot Be Created**
+
+**Possible Causes:**
+
+- Invalid DB Subnet Group configuration.
+- Incorrect VPC or subnet selection.
+- Security Group or network configuration issues.
+
+**Solution:**
+
+Review the DB Subnet Group, VPC, subnet configuration, and Security Group settings.
+
+## **9. Conclusion**
+
+The RDS DB Subnet Group provides the network placement options required for the Amazon RDS MySQL database.
+
+In this project, it was configured inside `Enterprise-VPC` with four subnets. The RDS instance uses a Single-AZ deployment in `ap-south-1a` with public accessibility disabled.
