@@ -72,13 +72,15 @@ lsblk
 
 This command displays available block devices and their partition information.
 
-To check filesystem information:
+To check mounted filesystem information:
 
 ```bash
 df -hT
 ```
 
 This command displays mounted filesystems, their types, sizes, and available space.
+
+**Note:** `lsblk` displays block devices, while `df -hT` displays mounted filesystem usage.
 
 ## **7. Create an XFS Filesystem**
 
@@ -94,7 +96,7 @@ sudo mkfs -t xfs /dev/DEVICE_NAME
 
 Replace `DEVICE_NAME` with the actual device identified using `lsblk`.
 
-**Important:** Formatting a device can erase existing data. Verify the correct device before executing this command.
+**Important:** Formatting a device can erase existing data. Verify the correct device before executing this command. Do not format a device that already contains important data.
 
 ## **8. Create a Mount Directory**
 
@@ -176,11 +178,13 @@ Verify:
 df -hT
 ```
 
-If there are no errors, the configuration can be considered successfully tested.
+If there are no errors, the configuration has passed the mount test.
+
+**Important:** Test the configuration before rebooting. A successful `mount -a` test does not by itself prove that mounting will work after every reboot.
 
 ## **11. Important Linux Commands**
 
-| Command | Purpose |
+| **Command** | **Purpose** |
 |---|---|
 | `lsblk` | Displays block devices |
 | `df -hT` | Displays mounted filesystem usage |
@@ -197,12 +201,13 @@ An EBS volume can be detached from an EC2 instance when it is no longer required
 
 ### **Steps**
 
-1. Unmount the filesystem from Linux.
-2. Open the AWS EC2 console.
-3. Navigate to **Elastic Block Store → Volumes**.
-4. Select the volume.
-5. Choose **Actions → Detach volume**.
-6. Confirm the operation.
+1. Verify that the filesystem is not being used.
+2. Unmount the filesystem from Linux.
+3. Open the AWS EC2 console.
+4. Navigate to **Elastic Block Store → Volumes**.
+5. Select the volume.
+6. Choose **Actions → Detach volume**.
+7. Confirm the operation.
 
 Unmount command:
 
@@ -232,63 +237,3 @@ lsblk
 
 Possible causes:
 
-- Filesystem is not created.
-- Incorrect device name.
-- Mount directory does not exist.
-- Filesystem or device is already in use.
-
-Useful commands:
-
-```bash
-lsblk
-df -hT
-sudo blkid
-```
-
-### **Scenario 3: Volume Does Not Mount After Reboot**
-
-Possible causes:
-
-- Incorrect UUID in `/etc/fstab`.
-- Incorrect mount point.
-- Invalid filesystem type.
-- Configuration error in `/etc/fstab`.
-
-Solution:
-
-Verify the UUID and configuration, then test with:
-
-```bash
-sudo mount -a
-```
-
-## **14. Security and Best Practices**
-
-- Take EBS snapshots for backup and recovery.
-- Use encryption for sensitive data.
-- Verify the device name before formatting.
-- Use UUIDs for persistent mounting.
-- Avoid detaching volumes while they are in use.
-- Monitor EBS volume capacity and performance.
-- Follow the principle of least privilege when managing EBS resources.
-
-## **15. Limitations and Future Improvements**
-
-Possible improvements include:
-
-- Automating EBS volume creation and attachment.
-- Scheduling EBS snapshots.
-- Implementing backup and recovery testing.
-- Monitoring volume performance through CloudWatch.
-- Exploring different EBS volume types.
-- Testing volume expansion and filesystem resizing.
-
-## **16. Conclusion**
-
-Amazon EBS provides persistent block storage for EC2 instances.
-
-In this project, an EBS volume was created, attached to an EC2 instance, formatted with XFS, and mounted to `/data`.
-
-The UUID was used in `/etc/fstab` to configure persistent mounting.
-
-This practical demonstrates AWS block storage management and essential Linux disk administration operations.
