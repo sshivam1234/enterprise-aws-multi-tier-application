@@ -12,7 +12,7 @@ It provides an administrative access path to private application servers.
 
 ## **2. Bastion Host Configuration**
 
-| Property | Configuration |
+| **Property** | **Configuration** |
 |---|---|
 | Instance Name | Enterprise-Bastion-Host |
 | Instance ID | `i-04dd1f6005e08790c` |
@@ -49,8 +49,8 @@ Security Group ID:
 
 ### **Inbound Rules**
 
-| Type | Protocol | Port | Source |
-|---|---|---:|---|
+| **Type** | **Protocol** | **Port** | **Source** |
+|---|---|---|---|
 | SSH | TCP | 22 | My IP |
 | Custom TCP | TCP | 8080 | My IP |
 | HTTP | TCP | 80 | My IP |
@@ -59,7 +59,7 @@ The inbound rules restrict access to the configured administrator IP address.
 
 ### **Outbound Rules**
 
-| Type | Destination |
+| **Type** | **Destination** |
 |---|---|
 | All Traffic | `0.0.0.0/0` |
 
@@ -73,8 +73,8 @@ The private application server uses:
 
 ### **Inbound Rules**
 
-| Type | Port | Source |
-|---|---:|---|
+| **Type** | **Port** | **Source** |
+|---|---|---|
 | SSH | 22 | Bastion-SG |
 | HTTP | 80 | ALB-SG |
 
@@ -110,4 +110,30 @@ ssh -i /path/to/key.pem USERNAME@BASTION_PUBLIC_IP
 
 Replace the key path, username, and public IP with the actual values for your instance.
 
-### **Connect
+### **Connect to Private Application Server**
+
+After connecting to the Bastion Host, connect to the private application server:
+
+```bash
+ssh USERNAME@10.0.2.249
+```
+
+Here, `10.0.2.249` is the private IP of `Enterprise-App-Server-1`.
+
+The SSH key must be made available securely to the second SSH connection, for example through SSH agent forwarding. Do not copy your private key onto the Bastion Host unnecessarily.
+
+## **8. Security Best Practices**
+
+- Allow SSH access only from trusted administrator IP addresses.
+- Do not assign public IP addresses to private application servers.
+- Allow private server SSH access only from Bastion-SG.
+- Use secure SSH keys for authentication.
+- Avoid opening unnecessary inbound ports.
+- Regularly review Security Group rules.
+- Consider AWS Systems Manager Session Manager as an alternative to direct SSH access.
+
+## **9. Conclusion**
+
+The Bastion Host provides a controlled administrative entry point to private EC2 instances.
+
+By using Security Groups and SSH access restrictions, the project separates public access from private application server administration and reduces direct exposure of private resources.
