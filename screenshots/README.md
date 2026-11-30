@@ -8,7 +8,8 @@ These screenshots provide visual evidence of the AWS infrastructure, configurati
 
 ## **2. Screenshot Categories**
 
-### **Networking**
+### **2.1 Networking**
+
 - VPC configuration
 - Subnet configuration
 - Internet Gateway
@@ -17,40 +18,47 @@ These screenshots provide visual evidence of the AWS infrastructure, configurati
 - Security Groups
 - Network ACL
 
-### **Compute**
+### **2.2 Compute**
+
 - EC2 instances
 - Bastion Host
 - Launch Template
 - Custom AMI
 - Auto Scaling Group
 
-### **Load Balancing**
+### **2.3 Load Balancing**
+
 - Application Load Balancer
 - Listener configuration
 - Target Group
 - Target Health Status
 
-### **Database**
+### **2.4 Database**
+
 - RDS MySQL instance
 - DB Subnet Group
 - Database security configuration
 
-### **Storage**
+### **2.5 Storage**
+
 - EBS volume
 - EFS file system
 - S3 bucket
 
-### **Security**
+### **2.6 Security**
+
 - IAM roles and policies
 - Security Group rules
 - Network ACL configuration
 
-### **Monitoring**
+### **2.7 Monitoring**
+
 - CloudWatch CPU alarm
 - SNS email subscription status
 - CloudTrail trail configuration
 
-### **Testing and Troubleshooting**
+### **2.8 Testing and Troubleshooting**
+
 - Nginx service status
 - Application connectivity test
 - ALB target health before and after correction
@@ -79,10 +87,13 @@ cloudtrail-configuration.png
 
 - Capture screenshots directly from the AWS Management Console.
 - Use clear and readable screenshots.
-- Avoid capturing passwords, access keys, and sensitive information.
-- Hide personal email addresses and other private details.
+- Avoid capturing passwords, access keys, secret keys, and other credentials.
+- Hide personal email addresses, public IP addresses, and other private details where appropriate.
+- Do not expose sensitive account information.
 - Use descriptive filenames.
 - Add screenshots to the appropriate project documentation section.
+- Upload only genuine screenshots of configurations and tests that were actually performed.
+- Keep screenshots organized and avoid unnecessary duplicate images.
 
 ## **5. Conclusion**
 
