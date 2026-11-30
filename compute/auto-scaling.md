@@ -2,9 +2,9 @@
 
 ## **1. Overview**
 
-Amazon EC2 Auto Scaling automatically manages the number of EC2 instances based on application capacity requirements.
+Amazon EC2 Auto Scaling automatically manages the number of EC2 instances based on configured capacity requirements and scaling policies.
 
-It helps maintain the required number of instances and supports scaling based on configured capacity limits and scaling policies.
+It helps maintain the required number of instances and supports scaling within configured capacity limits.
 
 In this project, an Auto Scaling Group named `Enterprise-ASG` is configured to manage application instances using a custom Launch Template.
 
@@ -12,7 +12,7 @@ In this project, an Auto Scaling Group named `Enterprise-ASG` is configured to m
 
 ### **Enterprise-ASG Details**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Auto Scaling Group Name | Enterprise-ASG |
 | AWS Region | `ap-south-1` |
@@ -48,8 +48,8 @@ Maximum capacity defines the highest number of EC2 instances that the Auto Scali
 
 ### **Capacity Summary**
 
-| Capacity Type | Value |
-|---|---:|
+| **Capacity Type** | **Value** |
+|---|---|
 | Minimum | 1 |
 | Desired | 1 |
 | Maximum | 2 |
@@ -60,7 +60,7 @@ The Auto Scaling Group uses a Launch Template named `Enterprise-App-LT`.
 
 ### **Launch Template Details**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Name | Enterprise-App-LT |
 | Launch Template ID | `lt-06a52b6c0f23e2c2b` |
@@ -82,7 +82,7 @@ The Auto Scaling Group uses a Launch Template named `Enterprise-App-LT`.
 
 The project uses a custom AMI named `Enterprise-App-AMIx`.
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | AMI Name | Enterprise-App-AMIx |
 | AMI ID | `ami-0ac8dbd95de65d8be` |
@@ -100,10 +100,12 @@ The Auto Scaling Group manages EC2 instances according to its configured capacit
 
 During the captured AWS Console session, the following instances were displayed:
 
-| Instance ID | Lifecycle | Health Status |
+| **Instance ID** | **Lifecycle** | **Health Status** |
 |---|---|---|
 | `i-073193e0704841700` | InService | Healthy |
 | `i-0d9e566f0bb784559` | Terminating | Unhealthy |
+
+These are historical observations from the captured console session and do not represent the current instance status.
 
 ### **Instance Lifecycle**
 
@@ -126,9 +128,9 @@ The basic Auto Scaling workflow is:
 1. The Auto Scaling Group uses the configured Launch Template.
 2. The Launch Template provides the AMI, instance type, key pair, and Security Group.
 3. Auto Scaling launches EC2 instances when required.
-4. Instance health is monitored.
+4. Instance health is monitored according to the configured health checks.
 5. Unhealthy instances can be replaced according to Auto Scaling configuration.
-6. The group attempts to maintain its desired capacity within the configured limits.
+6. The group attempts to maintain its desired capacity within the configured minimum and maximum limits.
 
 ## **8. Availability Zone Configuration**
 
@@ -152,7 +154,7 @@ Auto Scaling supports different scaling policies, such as:
 
 These policies can adjust the number of instances according to application demand, monitoring metrics, or scheduled requirements.
 
-**Project Note:** The exact scaling policy configuration has not been verified. This documentation therefore describes the available policy types without claiming that a particular policy is configured.
+**Project Note:** The exact scaling policy configuration has not been verified. This documentation describes the available policy types without claiming that a particular policy is configured.
 
 ## **10. Monitoring and Health Management**
 
@@ -234,3 +236,5 @@ Amazon EC2 Auto Scaling provides automated EC2 instance management for the Enter
 The project uses `Enterprise-ASG` with a minimum capacity of 1, desired capacity of 1, and maximum capacity of 2.
 
 The group uses the `Enterprise-App-LT` Launch Template and custom `Enterprise-App-AMIx` image to provide a consistent application instance configuration.
+
+This demonstrates practical understanding of EC2 instance management, capacity configuration, Launch Templates, and Auto Scaling concepts.
