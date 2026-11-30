@@ -12,7 +12,7 @@ It helps distribute application traffic and performs health checks to identify h
 
 ### **ALB Details**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Load Balancer Name | Enterprise-ALB |
 | Load Balancer Type | Application |
@@ -35,7 +35,7 @@ The DNS name can be used to access the Application Load Balancer from a web brow
 
 The Application Load Balancer is deployed across two public subnets.
 
-| Subnet | CIDR | Availability Zone |
+| **Subnet** | **CIDR** | **Availability Zone** |
 |---|---|---|
 | Public-Web-1 | `10.0.1.0/24` | `ap-south-1a` |
 | Public-Web-2 | `10.0.4.0/24` | `ap-south-1b` |
@@ -48,7 +48,7 @@ A Listener checks incoming connection requests on a configured protocol and port
 
 ### **Configured Listener**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Protocol | HTTP |
 | Port | 80 |
@@ -70,7 +70,7 @@ A Target Group defines the destinations to which the Load Balancer forwards requ
 
 ### **Target Group Details**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Target Group Name | Enterprise-App-TG |
 | Target Type | Instance |
@@ -81,19 +81,18 @@ A Target Group defines the destinations to which the Load Balancer forwards requ
 | VPC | Enterprise-VPC |
 | Associated Load Balancer | Enterprise-ALB |
 
-### **Registered Targets**
+### **Registered Targets – Final Verification**
 
 After resolving the Security Group configuration issue, the Target Group showed:
 
-| Property | Value |
-|---|---:|
+| **Property** | **Value** |
+|---|---|
 | Total Targets | 2 |
 | Healthy Targets | 2 |
 | Unhealthy Targets | 0 |
-| Initial Targets | 0 |
 | Draining Targets | 0 |
 
-Both targets were healthy at the time of the final verification screenshot.
+Both registered targets were healthy at the time of the final verification screenshot.
 
 ## **6. Health Check Configuration**
 
@@ -101,7 +100,7 @@ The Target Group uses health checks to determine whether registered application 
 
 ### **Health Check Settings**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Protocol | HTTP |
 | Path | `/` |
@@ -126,8 +125,8 @@ The Load Balancer uses `ALB-SG`.
 
 ### **Required Traffic Flow**
 
-| Resource | Protocol | Port | Source |
-|---|---|---:|---|
+| **Resource** | **Protocol** | **Port** | **Source** |
+|---|---|---|---|
 | Application Load Balancer | HTTP | 80 | Internet (`0.0.0.0/0`) |
 | Application Server | HTTP | 80 | ALB-SG |
 
@@ -153,7 +152,7 @@ During project testing, the Target Group initially showed unhealthy targets.
 
 ### **Problem**
 
-The registered targets displayed:
+The initial Target Group status showed:
 
 - Total Targets: 3
 - Healthy: 0
@@ -163,7 +162,7 @@ The registered targets displayed:
 
 ### **Investigation**
 
-First, checked the application server:
+First, checked the Apache service:
 
 ```bash
 sudo systemctl status httpd
@@ -209,8 +208,8 @@ Therefore, the Application Load Balancer could not access the application server
 
 Updated the inbound rules of `Private-App-SG`.
 
-| Type | Port | Source |
-|---|---:|---|
+| **Type** | **Port** | **Source** |
+|---|---|---|
 | SSH | 22 | Bastion-SG |
 | HTTP | 80 | ALB-SG |
 
@@ -220,7 +219,7 @@ The SSH rule was retained for Bastion Host administration.
 
 After updating the Security Group:
 
-| Property | Before | After |
+| **Property** | **Before** | **After** |
 |---|---:|---:|
 | Healthy Targets | 0 | 2 |
 | Unhealthy Targets | 2 | 0 |
@@ -232,7 +231,7 @@ This troubleshooting exercise demonstrated the importance of correct Security Gr
 
 ## **10. Testing and Verification**
 
-The following checks were performed during troubleshooting:
+The following checks were performed during troubleshooting.
 
 ### **Check Nginx Service**
 
@@ -290,35 +289,4 @@ Possible causes:
 - No registered targets.
 - Application service is unavailable.
 - Health checks are failing.
-- Security Group rules are incorrect.
-- Network connectivity is blocked.
-
-## **12. Security Best Practices**
-
-- Use HTTPS with an appropriate TLS certificate for production applications.
-- Allow inbound traffic only on required ports.
-- Allow application traffic from the ALB Security Group.
-- Keep application servers in private subnets.
-- Monitor target health.
-- Review Listener and Target Group configurations regularly.
-- Avoid exposing private application instances directly to the internet.
-
-## **13. Limitations and Future Improvements**
-
-Possible improvements include:
-
-- Configuring HTTPS on port 443.
-- Adding an SSL/TLS certificate through AWS Certificate Manager.
-- Implementing HTTP-to-HTTPS redirection.
-- Improving application-level health checks.
-- Reviewing target distribution across Availability Zones.
-- Monitoring ALB request count, latency, and target response time.
-- Implementing custom domain name configuration.
-
-## **14. Conclusion**
-
-The Enterprise Multi-Tier Application uses an internet-facing Application Load Balancer to receive HTTP requests and forward them to private application instances.
-
-The project demonstrates Listener configuration, Target Groups, health checks, Security Group integration, and practical troubleshooting.
-
-After correcting the application Security Group rule, both registered targets became healthy, confirming successful connectivity between the Load Balancer and application instances.
+- Security Group rules are
