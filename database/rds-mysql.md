@@ -14,11 +14,11 @@ Application servers connect to the database through its private network using My
 
 The following configuration was used for the project:
 
-| Property | Configuration |
+| **Property** | **Configuration** |
 |---|---|
 | DB Instance Identifier | `database-1` |
 | Database Engine | MySQL |
-| Engine Version | 8.4.11 |
+| Engine Version | `8.4.11` |
 | Instance Class | `db.t4g.micro` |
 | Storage Type | General Purpose SSD (gp2) |
 | Allocated Storage | 20 GiB |
@@ -35,17 +35,20 @@ The following configuration was used for the project:
 
 The RDS instance is configured within the project's custom VPC.
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | VPC Name | Enterprise-VPC |
 | VPC ID | `vpc-0ef30dbf93e6931e4` |
 | Database Subnet Group | Created for RDS |
+| Number of Subnets in DB Subnet Group | 4 |
 | Public Access | Disabled |
 | Availability Zone | `ap-south-1a` |
 
 The RDS database is not directly accessible from the public internet.
 
 It uses a DB subnet group to define the subnets available for database deployment.
+
+The DB subnet group contains four subnets. The RDS instance is currently deployed in `ap-south-1a`.
 
 ## **4. Security Group Configuration**
 
@@ -55,7 +58,7 @@ The RDS instance uses the Security Group:
 
 ### **Inbound Rule**
 
-| Type | Protocol | Port | Source |
+| **Type** | **Protocol** | **Port** | **Source** |
 |---|---|---:|---|
 | MySQL/Aurora | TCP | 3306 | Private-App-SG |
 
@@ -65,7 +68,7 @@ Other sources are not explicitly allowed by this inbound rule.
 
 ### **Outbound Rule**
 
-| Type | Destination |
+| **Type** | **Destination** |
 |---|---|
 | All Traffic | `0.0.0.0/0` |
 
@@ -73,7 +76,7 @@ Other sources are not explicitly allowed by this inbound rule.
 
 The RDS endpoint is used by application servers to connect to the database.
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Endpoint | `database-1.cvuy2648a3j4.ap-south-1.rds.amazonaws.com` |
 | Port | `3306` |
@@ -130,7 +133,7 @@ SELECT DATABASE();
 
 The database connection was tested successfully from a private EC2 instance.
 
-The following SQL commands can be used to test database operations:
+The following SQL commands can be used to test database operations.
 
 ### **Create a Table**
 
@@ -145,8 +148,7 @@ CREATE TABLE employees (
 ### **Insert Records**
 
 ```sql
-INSERT INTO employees
-(employee_id, employee_name, department)
+INSERT INTO employees (employee_id, employee_name, department)
 VALUES
 (1, 'Rahul', 'IT'),
 (2, 'Aman', 'HR');
@@ -219,6 +221,14 @@ Possible causes:
 - RDS Security Group inbound rule is incorrect.
 - Application server is unable to reach the database.
 
+**Troubleshooting Steps:**
+
+1. Verify the RDS instance status.
+2. Check the database endpoint and port.
+3. Verify the RDS Security Group inbound rule.
+4. Confirm that the source is Private-App-SG.
+5. Check the database username and password.
+
 ### **Scenario 2: Connection Timed Out**
 
 Check:
@@ -237,6 +247,10 @@ Possible causes:
 - Incorrect password.
 - Insufficient database privileges.
 
+**Solution:**
+
+Verify the database credentials and ensure that the database user has the required permissions.
+
 ## **12. Limitations and Future Improvements**
 
 The current project uses Single-AZ deployment.
@@ -249,6 +263,7 @@ Possible improvements include:
 - Implementing least-privilege database access.
 - Using AWS Secrets Manager for database credentials.
 - Testing database recovery procedures.
+- Reviewing database connection security.
 
 ## **13. Conclusion**
 
