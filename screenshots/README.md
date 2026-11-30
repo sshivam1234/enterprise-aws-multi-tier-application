@@ -2,99 +2,128 @@
 
 ## **1. Overview**
 
-This folder contains screenshots captured during the implementation and configuration of the Enterprise AWS Multi-Tier Application project.
+This section contains screenshots captured during the implementation and configuration of the **Enterprise AWS Multi-Tier Application** project.
 
-These screenshots provide visual evidence of the AWS infrastructure, configurations, monitoring, and testing activities.
+These screenshots provide visual evidence of AWS infrastructure, networking, compute resources, load balancing, database configuration, storage, security, monitoring, and testing activities.
 
 ## **2. Screenshot Categories**
 
 ### **2.1 Networking**
 
-- VPC configuration
-- Subnet configuration
-- Internet Gateway
-- NAT Gateway
-- Route Tables
-- Security Groups
-- Network ACL
+| No. | Screenshot Name |
+|---|---|
+| 01 | `01-vpc-configuration.png` |
+| 02 | `02-subnet-configuration.png` |
+| 03 | `03-internet-gateway.png` |
+| 04 | `04-nat-gateway-status.png` |
+| 05 | `05-public-route-table.png` |
+| 06 | `06-private-route-table.png` |
+| 07 | `07-security-group-overview.png` |
+| 07 | `07-alb-security-group.png` |
+| 07 | `07-bastion-security-group.png` |
+| 07 | `07-private-app-security-group.png` |
+| 07 | `07-rds-security-group.png` |
+| 07 | `07-efs-security-group.png` |
+| 08 | `08-network-acl-configuration.png` |
 
 ### **2.2 Compute**
 
-- EC2 instances
-- Bastion Host
-- Launch Template
-- Custom AMI
-- Auto Scaling Group
+| No. | Screenshot Name |
+|---|---|
+| 09 | `09-ec2-instances.png` |
+| 10 | `10-bastion-host.png` |
+| 11 | `11-private-ec2-instance.png` |
+| 12 | `12-custom-ami.png` |
+| 13 | `13-launch-template.png` |
+| 14 | `14-auto-scaling-group.png` |
 
 ### **2.3 Load Balancing**
 
-- Application Load Balancer
-- Listener configuration
-- Target Group
-- Target Health Status
+| No. | Screenshot Name |
+|---|---|
+| 15 | `15-alb-configuration.png` |
+| 16 | `16-alb-listener.png` |
+| 17 | `17-target-group-configuration.png` |
+| 18 | `18-target-group-healthy.png` |
 
 ### **2.4 Database**
 
-- RDS MySQL instance
-- DB Subnet Group
-- Database security configuration
+| No. | Screenshot Name |
+|---|---|
+| 19 | `19-rds-mysql-configuration.png` |
+| 20 | `20-db-subnet-group.png` |
+| 21 | `21-rds-connection-test.png` |
 
 ### **2.5 Storage**
 
-- EBS volume
-- EFS file system
-- S3 bucket
+| No. | Screenshot Name |
+|---|---|
+| 22 | `22-ebs-volume.png` |
+| 23 | `23-ebs-mount-verification.png` |
+| 24 | `24-efs-configuration.png` |
+| 25 | `25-efs-mount-verification.png` |
+| 26 | `26-s3-bucket-configuration.png` |
 
 ### **2.6 Security**
 
-- IAM roles and policies
-- Security Group rules
-- Network ACL configuration
+| No. | Screenshot Name |
+|---|---|
+| 27 | `27-iam-role.png` |
+| 28 | `28-iam-policies.png` |
+| 29 | `29-imdsv2-configuration.png` |
 
 ### **2.7 Monitoring**
 
-- CloudWatch CPU alarm
-- SNS email subscription status
-- CloudTrail trail configuration
+| No. | Screenshot Name |
+|---|---|
+| 30 | `30-cloudwatch-cpu-alarm.png` |
+| 31 | `31-sns-topic.png` |
+| 32 | `32-sns-subscription-confirmed.png` |
+| 33 | `33-cloudtrail-configuration.png` |
+| 34 | `34-cloudtrail-s3-logs.png` |
 
 ### **2.8 Testing and Troubleshooting**
 
-- Nginx service status
-- Application connectivity test
-- ALB target health before and after correction
+Additional screenshots can be included in this section when available:
+
+- `nginx-service-status.png`
+- `application-connectivity-test.png`
+- `alb-target-health-before-correction.png`
+- `alb-target-health-after-correction.png`
 
 ## **3. Screenshot Naming Convention**
 
-Use descriptive filenames so that screenshots are easy to identify.
+All screenshots follow a descriptive naming convention with sequential numbering to make them easy to identify and organize.
 
-Examples:
+**Example:**
 
 ```text
-vpc-configuration.png
-subnet-configuration.png
-nat-gateway-status.png
-ec2-instances.png
-alb-configuration.png
-target-group-healthy.png
-rds-mysql-configuration.png
-efs-configuration.png
-s3-bucket-configuration.png
-cloudwatch-cpu-alarm.png
-cloudtrail-configuration.png
+01-vpc-configuration.png
+02-subnet-configuration.png
+03-internet-gateway.png
+04-nat-gateway-status.png
+15-alb-configuration.png
+18-target-group-healthy.png
+19-rds-mysql-configuration.png
+21-rds-connection-test.png
+26-s3-bucket-configuration.png
+30-cloudwatch-cpu-alarm.png
+33-cloudtrail-configuration.png
+34-cloudtrail-s3-logs.png
 ```
 
 ## **4. Screenshot Guidelines**
 
-- Capture screenshots directly from the AWS Management Console.
-- Use clear and readable screenshots.
-- Avoid capturing passwords, access keys, secret keys, and other credentials.
-- Hide personal email addresses, public IP addresses, and other private details where appropriate.
-- Do not expose sensitive account information.
-- Use descriptive filenames.
-- Add screenshots to the appropriate project documentation section.
-- Upload only genuine screenshots of configurations and tests that were actually performed.
-- Keep screenshots organized and avoid unnecessary duplicate images.
+- Capture screenshots directly from the AWS Management Console or actual testing environment.
+- Ensure screenshots are clear and readable.
+- Never expose passwords, access keys, secret keys, or other credentials.
+- Hide personal email addresses, public IP addresses, and other private information where appropriate.
+- Avoid exposing sensitive AWS account information.
+- Use descriptive filenames and maintain the numbering sequence.
+- Upload screenshots to the appropriate project folder.
+- Include only genuine screenshots of configurations and tests actually performed.
+- Avoid unnecessary duplicate screenshots.
 
 ## **5. Conclusion**
 
-Screenshots help demonstrate the practical implementation of the Enterprise AWS Multi-Tier Application and provide visual evidence of the infrastructure configurations and testing results.
+These screenshots demonstrate the practical implementation of the Enterprise AWS Multi-Tier Application project. They provide visual evidence of infrastructure configuration, security implementation, storage integration, database connectivity, monitoring, and troubleshooting activities.
