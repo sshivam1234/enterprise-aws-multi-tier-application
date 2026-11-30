@@ -10,7 +10,7 @@ It allows administrative access to private application instances without requiri
 
 ## **2. Bastion Host Configuration**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Instance Name | Enterprise-Bastion-Host |
 | Instance ID | `i-04dd1f6005e08790c` |
@@ -31,7 +31,7 @@ It allows administrative access to private application instances without requiri
 
 The Bastion Host is deployed in the public subnet.
 
-| Configuration | Value |
+| **Configuration** | **Value** |
 |---|---|
 | Subnet Name | Public-Web-1 |
 | Subnet CIDR | `10.0.1.0/24` |
@@ -49,17 +49,19 @@ The Bastion Host uses the Security Group `Bastion-SG`.
 
 ### **Inbound Rules**
 
-| Type | Protocol | Port | Source |
-|---|---|---|---|
-| SSH | TCP | 22 | My IP (`58.84.61.28/32`) |
-| Custom TCP | TCP | 8080 | My IP (`58.84.61.28/32`) |
-| HTTP | TCP | 80 | My IP (`58.84.61.28/32`) |
+| **Type** | **Protocol** | **Port** | **Source** |
+|---|---|---:|---|
+| SSH | TCP | 22 | My IP (`/32`) |
+| Custom TCP | TCP | 8080 | My IP (`/32`) |
+| HTTP | TCP | 80 | My IP (`/32`) |
 
 ### **Outbound Rules**
 
-| Type | Protocol | Port | Destination |
+| **Type** | **Protocol** | **Port** | **Destination** |
 |---|---|---|---|
 | All traffic | All | All | `0.0.0.0/0` |
+
+**Security Note:** The `/32` source represents a single authorized IPv4 address. The actual personal IP address is intentionally not displayed in this documentation.
 
 ## **5. Purpose of Bastion Host**
 
@@ -96,16 +98,21 @@ ssh -i application-key.pem ec2-user@10.0.2.249
 
 The private application server uses:
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Instance Name | Enterprise-App-Server-1 |
 | Private IP | `10.0.2.249` |
 | Subnet | Private-App-1 |
 | Security Group | Private-App-SG |
 
-The `Private-App-SG` inbound rules allow SSH (TCP 22) and HTTP (TCP 80) from `Bastion-SG`.
+The `Private-App-SG` inbound rules allow:
 
-This permits the configured Bastion Host security group to initiate the allowed connections.
+| **Type** | **Port** | **Source** |
+|---|---:|---|
+| SSH | 22 | Bastion-SG |
+| HTTP | 80 | ALB-SG |
+
+This configuration allows administrative SSH access from the Bastion Host and application HTTP traffic from the Application Load Balancer.
 
 ## **8. Bastion Host Traffic Flow**
 
@@ -127,4 +134,68 @@ Possible causes:
 - Incorrect SSH key or username.
 - Internet Gateway or route table configuration issue.
 
-### **Scenario 2: Unable to Connect to Private EC2
+**Solution:**
+
+- Verify that the EC2 instance is running.
+- Check the public IP address.
+- Verify the SSH inbound rule in Bastion-SG.
+- Confirm that the correct private key and username are being used.
+
+### **Scenario 2: Unable to Connect to Private EC2**
+
+Possible causes:
+
+- Bastion Host connectivity issue.
+- Private-App-SG does not allow SSH from Bastion-SG.
+- Incorrect private IP address.
+- Incorrect SSH key or username.
+
+**Solution:**
+
+- Verify that the Bastion Host is accessible.
+- Check the SSH port 22 inbound rule in Private-App-SG.
+- Verify that the rule source is Bastion-SG.
+- Check the private IP address and SSH credentials.
+
+### **Scenario 3: SSH Connection Timeout**
+
+Possible causes:
+
+- Incorrect route table configuration.
+- Security Group restrictions.
+- Network ACL restrictions.
+- Instance network connectivity problems.
+
+**Solution:**
+
+Review route tables, Security Groups, Network ACLs, and EC2 instance status.
+
+## **10. Security Best Practices**
+
+- Restrict SSH access to trusted IP addresses.
+- Avoid allowing SSH access from `0.0.0.0/0`.
+- Keep private application instances without public IP addresses.
+- Use secure SSH key management.
+- Avoid storing private keys in publicly accessible locations.
+- Keep the Bastion Host operating system updated.
+- Require IMDSv2.
+- Monitor administrative access and instance activity.
+- Consider AWS Systems Manager Session Manager as an alternative access method.
+
+## **11. Limitations and Future Improvements**
+
+Possible improvements include:
+
+- Using AWS Systems Manager Session Manager for administrative access.
+- Implementing stronger SSH key management.
+- Enabling centralized access logging.
+- Reviewing unnecessary inbound ports.
+- Implementing additional administrative access controls.
+
+## **12. Conclusion**
+
+The Bastion Host provides a controlled administrative entry point for accessing private EC2 instances.
+
+In this project, the Bastion Host is deployed in the public subnet, while the application server runs in a private subnet without a public IP address.
+
+This configuration demonstrates secure administrative access, subnet isolation, and Security Group-based traffic control in AWS.
