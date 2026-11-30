@@ -10,9 +10,9 @@ In this project, a custom AMI named `Enterprise-App-AMIx` is used with the Launc
 
 ## **2. Original AMI**
 
-The original application server was used as the source for the custom AMI.
+The original application server is associated with the source AMI used in the custom AMI configuration.
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Source Instance | Enterprise-App-Server-1 |
 | Source Instance ID | `i-09c0262f61a730dab` |
@@ -21,11 +21,11 @@ The original application server was used as the source for the custom AMI.
 
 ## **3. Custom AMI Configuration**
 
-A custom AMI named `Enterprise-App-AMIx` was created using the original AMI as its source.
+A custom AMI named `Enterprise-App-AMIx` is configured using the original AMI as its source.
 
 ### **AMI Details**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | AMI Name | Enterprise-App-AMIx |
 | AMI ID | `ami-0ac8dbd95de65d8be` |
@@ -46,14 +46,16 @@ A custom AMI named `Enterprise-App-AMIx` was created using the original AMI as i
 
 ## **4. AMI Creation Workflow**
 
-The project uses the following AMI workflow:
+The following represents the project's AMI workflow:
 
 1. Launch and configure the original application EC2 instance.
-2. Create a custom AMI from the application server.
-3. Give the AMI the name `Enterprise-App-AMIx`.
-4. Wait until the AMI status becomes Available.
+2. Use the original application server's associated AMI as the source.
+3. Create a custom AMI named `Enterprise-App-AMIx`.
+4. Wait until the custom AMI status becomes Available.
 5. Select the custom AMI while creating the Launch Template.
-6. Use the Launch Template with the Auto Scaling Group.
+6. Associate the Launch Template with the Auto Scaling Group.
+
+**Note:** The source AMI relationship is documented from the available configuration details. The exact AMI creation procedure should be verified from the AWS Console history if step-by-step evidence is required.
 
 ## **5. Launch Template Configuration**
 
@@ -61,7 +63,7 @@ A Launch Template stores the configuration required to launch EC2 instances.
 
 ### **Launch Template Details**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Name | Enterprise-App-LT |
 | Launch Template ID | `lt-06a52b6c0f23e2c2b` |
@@ -78,6 +80,8 @@ A Launch Template stores the configuration required to launch EC2 instances.
 ### **6.1 AMI Selection**
 
 The custom AMI `Enterprise-App-AMIx` is selected as the machine image.
+
+It provides the image configuration used when launching application instances.
 
 ### **6.2 Instance Type**
 
@@ -105,7 +109,7 @@ The Launch Template is associated with the Auto Scaling Group `Enterprise-ASG`.
 
 ### **Integration Details**
 
-| Property | Value |
+| **Property** | **Value** |
 |---|---|
 | Auto Scaling Group | Enterprise-ASG |
 | Launch Template | Enterprise-App-LT |
@@ -168,6 +172,12 @@ Possible causes:
 - Source instance or storage configuration issue.
 - AMI creation failed.
 
+**Troubleshooting Steps:**
+
+- Check the AMI status in the EC2 console.
+- Review the AMI creation status.
+- Verify the source AMI and associated storage configuration.
+
 ### **Scenario 2: Launch Template Cannot Launch an Instance**
 
 Possible causes:
@@ -178,6 +188,13 @@ Possible causes:
 - Key pair configuration issue.
 - Insufficient EC2 capacity or service quota restrictions.
 
+**Troubleshooting Steps:**
+
+- Verify the Launch Template configuration.
+- Confirm the selected AMI is available.
+- Check the instance type and Security Group.
+- Review Auto Scaling Activity History.
+
 ### **Scenario 3: Auto Scaling Instance Launch Fails**
 
 Possible causes:
@@ -186,6 +203,13 @@ Possible causes:
 - AMI unavailable.
 - Incorrect subnet or network configuration.
 - Instance type capacity unavailable.
+
+**Troubleshooting Steps:**
+
+- Review Auto Scaling Activity History.
+- Check EC2 launch failure messages.
+- Verify subnet and Security Group settings.
+- Review the selected Launch Template version.
 
 ## **10. Security Considerations**
 
