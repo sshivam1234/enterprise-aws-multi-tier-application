@@ -10,7 +10,7 @@ In this project, the default Network ACL of `Enterprise-VPC` was used.
 
 ## **2. Network ACL Configuration**
 
-| Property | Configuration |
+| **Property** | **Configuration** |
 |---|---|
 | Network ACL ID | `acl-066aafb2efe568732` |
 | VPC Name | Enterprise-VPC |
@@ -25,7 +25,7 @@ Inbound rules control traffic entering the associated subnets.
 
 The following rules were observed:
 
-| Rule Number | Type | Protocol | Port Range | Source | Action |
+| **Rule Number** | **Type** | **Protocol** | **Port Range** | **Source** | **Action** |
 |---|---|---|---|---|---|
 | 100 | All Traffic | All | All | `0.0.0.0/0` | Allow |
 | * | All Traffic | All | All | `0.0.0.0/0` | Deny |
@@ -43,7 +43,7 @@ Outbound rules control traffic leaving the associated subnets.
 
 The following rules were observed:
 
-| Rule Number | Type | Protocol | Port Range | Destination | Action |
+| **Rule Number** | **Type** | **Protocol** | **Port Range** | **Destination** | **Action** |
 |---|---|---|---|---|---|
 | 100 | All Traffic | All | All | `0.0.0.0/0` | Allow |
 | * | All Traffic | All | All | `0.0.0.0/0` | Deny |
@@ -85,7 +85,7 @@ Security Groups are stateful, so return traffic for an allowed connection is aut
 
 ## **7. Network ACL vs Security Group**
 
-| Feature | Network ACL | Security Group |
+| **Feature** | **Network ACL** | **Security Group** |
 |---|---|---|
 | Level | Subnet level | Resource level |
 | State | Stateless | Stateful |
@@ -98,7 +98,7 @@ Security Groups are stateful, so return traffic for an allowed connection is aut
 
 A Network ACL is associated with one or more subnets.
 
-In this project, the default Network ACL was associated with six subnets in Enterprise-VPC.
+In this project, the default Network ACL was associated with six subnets in `Enterprise-VPC`.
 
 Each subnet is associated with one Network ACL at a time.
 
@@ -108,36 +108,42 @@ The default Network ACL was retained with its observed default rules.
 
 ### **Scenario 1: Application Cannot Communicate with ALB**
 
-Possible causes:
+**Possible Causes:**
 
 - Network ACL rules are blocking traffic.
 - Security Group rules are incorrect.
 - Application service is not running.
 - Incorrect routing configuration.
 
-**Solution:** Review the applicable Network ACL, Security Groups, route tables, and application service.
+**Solution:**
+
+Review the applicable Network ACL, Security Groups, route tables, and application service.
 
 ### **Scenario 2: EC2 Cannot Connect to RDS**
 
-Possible causes:
+**Possible Causes:**
 
 - MySQL port 3306 is blocked.
 - RDS Security Group does not allow application traffic.
 - Network ACL rules are blocking traffic.
 - Incorrect database endpoint.
 
-**Solution:** Verify the RDS Security Group and applicable inbound and outbound NACL rules.
+**Solution:**
+
+Verify the RDS Security Group and applicable inbound and outbound NACL rules.
 
 ### **Scenario 3: EFS Mount Fails**
 
-Possible causes:
+**Possible Causes:**
 
 - NFS port 2049 is blocked.
 - EFS Security Group rules are incorrect.
 - Network ACL rules are blocking traffic.
 - EFS mount target is unavailable.
 
-**Solution:** Check NACL rules, EFS-SG, and network connectivity.
+**Solution:**
+
+Check NACL rules, EFS-SG, and network connectivity.
 
 ## **10. Security Best Practices**
 
@@ -165,6 +171,6 @@ Possible improvements include:
 
 Network ACLs provide subnet-level traffic filtering in AWS VPC.
 
-In this project, the default Network ACL of Enterprise-VPC was used with an allow-all rule for inbound and outbound traffic.
+In this project, the default Network ACL of `Enterprise-VPC` was used with an allow-all rule for inbound and outbound traffic.
 
 This implementation demonstrates Network ACL configuration, stateless traffic filtering, rule evaluation, and the difference between Network ACLs and Security Groups.
