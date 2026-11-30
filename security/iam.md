@@ -17,7 +17,7 @@ AWS IAM helps manage authentication and authorization.
 
 IAM provides the following components:
 
-| Component | Description |
+| **Component** | **Description** |
 |---|---|
 | IAM User | Represents an individual identity |
 | IAM Group | Organizes IAM users |
@@ -28,7 +28,7 @@ IAM provides the following components:
 
 The following IAM role was created for the project:
 
-| Property | Configuration |
+| **Property** | **Configuration** |
 |---|---|
 | Role Name | `Enterprise-EC2-S3-Role` |
 | Trusted Entity | AWS EC2 |
@@ -41,7 +41,7 @@ The role allows the EC2 instance to obtain temporary credentials for accessing a
 
 The following managed policies were observed attached to the role:
 
-| Policy Name | Purpose |
+| **Policy Name** | **Purpose** |
 |---|---|
 | AmazonS3FullAccess | Provides broad access to Amazon S3 |
 | CloudWatchAgentServerPolicy | Provides permissions used by the CloudWatch Agent |
@@ -110,7 +110,7 @@ The command lists buckets accessible to the current IAM identity, subject to its
 
 ## **8. IAM Role vs IAM User**
 
-| IAM Role | IAM User |
+| **IAM Role** | **IAM User** |
 |---|---|
 | Used by trusted entities such as EC2 | Represents an identity |
 | Provides temporary credentials | Can have long-term credentials |
@@ -132,20 +132,20 @@ The command lists buckets accessible to the current IAM identity, subject to its
 
 ### **Scenario 1: EC2 Cannot Access S3**
 
-Possible causes:
+**Possible Causes:**
 
 - IAM role is not attached to EC2.
 - S3 permissions are missing.
 - Bucket policy denies access.
 - The wrong AWS identity is being used.
 
-Check the current identity:
+**Check the current identity:**
 
 ```bash
 aws sts get-caller-identity
 ```
 
-Test S3 access:
+**Test S3 access:**
 
 ```bash
 aws s3 ls
@@ -153,17 +153,58 @@ aws s3 ls
 
 ### **Scenario 2: Access Denied Error**
 
-Possible causes:
+**Possible Causes:**
 
 - Required IAM action is not allowed.
 - An explicit deny exists in an IAM policy.
 - Bucket policy restricts access.
 - AWS Organizations or other permission controls restrict the action.
 
-**Solution:** Review the IAM role, attached policies, and bucket policy.
+**Solution:**
+
+Review the IAM role, attached policies, and bucket policy.
 
 ### **Scenario 3: IAM Role Not Available on EC2**
 
-Possible causes:
+**Possible Causes:**
 
 - IAM role is not attached to the instance.
+- Incorrect IAM role was selected.
+- Instance profile configuration is missing.
+
+**Solution:**
+
+1. Open the EC2 Console.
+2. Select the application instance.
+3. Review the IAM role under Security details.
+4. Attach the correct IAM role if required.
+5. Verify the identity using AWS CLI.
+
+## **11. Project Configuration Notes**
+
+- `Enterprise-EC2-S3-Role` was attached to `Enterprise-App-Server-1`.
+- `AmazonS3FullAccess` and `CloudWatchAgentServerPolicy` were attached to the role.
+- CloudWatch Agent installation and running status were not verified.
+- IAM role attachment to Auto Scaling instances was not confirmed.
+- S3 access from the application EC2 instance should be tested separately.
+
+## **12. Limitations and Future Improvements**
+
+Possible improvements include:
+
+- Replacing broad S3 permissions with a custom least-privilege policy.
+- Testing S3 upload and download operations from EC2.
+- Configuring and verifying the CloudWatch Agent.
+- Reviewing IAM role permissions regularly.
+- Verifying IAM role attachment to Auto Scaling instances.
+- Enabling additional monitoring for IAM activities.
+
+## **13. Conclusion**
+
+AWS IAM provides secure identity and access management for AWS resources.
+
+In this project, an IAM role named `Enterprise-EC2-S3-Role` was created and attached to `Enterprise-App-Server-1`.
+
+The role uses AmazonS3FullAccess and CloudWatchAgentServerPolicy managed policies.
+
+This practical demonstrates IAM roles, managed policies, EC2 role integration, temporary credentials, and AWS access management.
